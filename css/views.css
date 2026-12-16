@@ -20,12 +20,9 @@
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand-mark {
   width: 28px; height: 28px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
+  flex: none;
+  display: block;
+  object-fit: cover;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-name { font-size: var(--text-base); font-weight: 600; letter-spacing: -.01em; color: var(--text); }

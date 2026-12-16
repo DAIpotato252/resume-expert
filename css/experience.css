@@ -21,7 +21,7 @@
 }
 /* 品牌区：图标与产品名上移并放大 */
 .welcome-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 38px; }
-.welcome-brand .brand-mark { width: 46px; height: 46px; font-size: 22px; border-radius: 13px; }
+.welcome-brand .brand-mark { width: 46px; height: 46px; }
 .welcome-brand .brand-name { font-size: 24px; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
 
 .welcome-title {
@@ -66,7 +66,7 @@
 @media (max-width: 640px) {
   .welcome { padding: 28px 18px 72px; }
   .welcome-brand { gap: 11px; margin-bottom: 26px; }
-  .welcome-brand .brand-mark { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; }
+  .welcome-brand .brand-mark { width: 38px; height: 38px; }
   .welcome-brand .brand-name { font-size: 20px; }
   .welcome-title { font-size: 26px; }
   .welcome-values { gap: 8px; margin-top: 26px; }

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" width="88" alt="简历专家">
+</p>
+
 # 简历专家
 
 **JD 定制简历优化 Agent**
