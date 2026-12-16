@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简历专家 · JD 定制简历优化 Agent</title>
+  <meta name="description" content="基于目标岗位 JD 的简历诊断、匹配分析、经历挖掘、简历重构与面试准备">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/experience.css">
+</head>
+<body>
+  <div class="app is-welcome" id="app">
+
+    <!-- 首屏欢迎页：进入 8 步流程前的独立入口 -->
+    <section class="welcome" id="welcome" aria-label="简历专家">
+      <div class="welcome-inner" id="welcome-inner">
+        <div class="welcome-brand">
+          <span class="brand-mark">简</span>
+          <span class="brand-name">简历专家</span>
+        </div>
+
+        <h1 class="welcome-title">投递前，先让简历精准匹配岗位</h1>
+
+        <button class="btn btn-primary welcome-cta" data-action="start" id="btn-start">开始优化</button>
+
+        <ul class="welcome-values">
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.5 2.2H4.2a1 1 0 0 0-1 1v9.6a1 1 0 0 0 1 1h6.6a1 1 0 0 0 1-1V4.7L9.5 2.2z"></path>
+              <path d="M9.2 2.4v2.3h2.3"></path>
+              <path d="M5.6 8.2h4.2M5.6 10.6h2.6"></path>
+            </svg>
+            JD 深度解析
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.6"></circle>
+              <circle cx="8" cy="8" r="2.3"></circle>
+              <path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6"></path>
+            </svg>
+            人岗匹配诊断
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2.1l5.6 2.9L8 7.9 2.4 5 8 2.1z"></path>
+              <path d="M2.4 8.2L8 11.1l5.6-2.9"></path>
+              <path d="M2.4 11.2L8 14.1l5.6-2.9"></path>
+            </svg>
+            简历优化面试全覆盖
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 步流程：顶栏 + 顶部进度步骤条 + 主工作区 -->
+    <div class="flow" id="flow">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand">
+            <span class="brand-mark">简</span>
+            <div class="brand-text">
+              <span class="brand-name">简历专家</span>
+              <span class="brand-sub">JD 定制简历优化 Agent</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="engine-chip" id="engine-chip" title="当前 AI 引擎">本地 Mock AI</span>
+          <button class="btn btn-ghost btn-sm" data-action="load-sample">使用示例数据</button>
+          <button class="btn btn-ghost btn-sm" data-action="reset">重置</button>
+          <button class="btn btn-primary btn-sm" data-action="analyze" id="btn-analyze-top">开始分析</button>
+        </div>
+      </header>
+
+      <div class="stepbar" id="stepbar" aria-label="优化流程"></div>
+
+      <main class="workspace" id="workspace" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-card">
+      <div class="overlay-head">
+        <span class="spinner" aria-hidden="true"></span>
+        <div>
+          <div class="overlay-title">Agent 正在分析</div>
+          <div class="overlay-sub" id="overlay-sub">准备中…</div>
+        </div>
+      </div>
+      <ol class="stage-list" id="overlay-stages"></ol>
+    </div>
+  </div>
+
+  <div class="dialog-backdrop" id="dialog" hidden></div>
+  <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+  <!-- core -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/dom.js"></script>
+  <!-- data -->
+  <script src="js/data/knowledge.js"></script>
+  <script src="js/data/sample.js"></script>
+  <!-- engine (pure logic, no DOM) -->
+  <script src="js/engine/jdParser.js"></script>
+  <script src="js/engine/resumeParser.js"></script>
+  <script src="js/engine/diagnosis.js"></script>
+  <script src="js/engine/matcher.js"></script>
+  <script src="js/engine/questioner.js"></script>
+  <script src="js/engine/optimizer.js"></script>
+  <script src="js/engine/resumeBuilder.js"></script>
+  <script src="js/engine/interview.js"></script>
+  <script src="js/engine/index.js"></script>
+  <!-- services (AI provider layer) -->
+  <script src="js/services/providers/mockProvider.js"></script>
+  <script src="js/services/providers/llmProvider.js"></script>
+  <script src="js/services/aiService.js"></script>
+  <!-- ui -->
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/exporters.js"></script>
+  <!-- views -->
+  <script src="js/views/steps.js"></script>
+  <script src="js/views/step1-input.js"></script>
+  <script src="js/views/step2-jd.js"></script>
+  <script src="js/views/step3-diagnosis.js"></script>
+  <script src="js/views/step4-match.js"></script>
+  <script src="js/views/step5-questions.js"></script>
+  <script src="js/views/step6-optimize.js"></script>
+  <script src="js/views/step7-interview.js"></script>
+  <script src="js/views/step8-export.js"></script>
+  <script src="js/views/shell.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

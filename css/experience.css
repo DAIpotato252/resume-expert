@@ -1,0 +1,309 @@
+/* 体验层：欢迎页 / 顶部进度步骤条 / 过渡动效 / 骨架屏 / 表单校验 / 高级选项
+   只做视觉与交互增强，不改变任何业务逻辑与数据流 */
+
+/* ================= 欢迎页 ================= */
+.welcome {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px 104px;
+  background: var(--bg-app);
+}
+.welcome-inner {
+  width: 100%;
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+/* 品牌区：图标与产品名上移并放大 */
+.welcome-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 38px; }
+.welcome-brand .brand-mark { width: 46px; height: 46px; font-size: 22px; border-radius: 13px; }
+.welcome-brand .brand-name { font-size: 24px; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
+
+.welcome-title {
+  font-size: 34px;
+  line-height: 1.32;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.welcome-cta {
+  margin-top: 24px;
+  height: 46px;
+  padding: 0 34px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, .18), 0 6px 16px rgba(37, 99, 235, .12);
+}
+
+.welcome-values {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.welcome-values li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.welcome-values svg { width: 15px; height: 15px; flex: none; color: var(--accent); }
+
+@media (max-width: 640px) {
+  .welcome { padding: 28px 18px 72px; }
+  .welcome-brand { gap: 11px; margin-bottom: 26px; }
+  .welcome-brand .brand-mark { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; }
+  .welcome-brand .brand-name { font-size: 20px; }
+  .welcome-title { font-size: 26px; }
+  .welcome-values { gap: 8px; margin-top: 26px; }
+  .welcome-values li { font-size: var(--text-xs); padding: 7px 12px; }
+}
+
+/* ================= 顶部进度步骤条 ================= */
+.stepbar {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 25;
+  padding: 12px 20px 14px;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.stepbar-inner { max-width: 1120px; margin: 0 auto; }
+
+.stepper { display: flex; align-items: flex-start; margin: 0; padding: 0; list-style: none; }
+.step-node { position: relative; flex: 1 1 0; min-width: 0; display: flex; justify-content: center; }
+
+.step-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 4px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--motion) var(--ease);
+}
+.step-item:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-ring); }
+
+/* 圆点：状态变化统一 250ms ease-out 过渡 */
+.step-dot {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--motion) var(--ease), border-color var(--motion) var(--ease),
+    color var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
+}
+.step-num { transition: opacity .18s var(--ease), transform var(--motion) var(--ease); }
+.step-check {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .18s var(--ease), transform var(--motion) var(--ease);
+}
+.step-title { white-space: nowrap; transition: color var(--motion) var(--ease); }
+
+/* 圆点之间的连线 */
+.step-line {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  z-index: 0;
+  background: var(--border);
+  transition: background-color var(--motion) var(--ease);
+}
+.step-node:last-child .step-line { display: none; }
+
+/* 未完成 */
+.step-node.is-todo .step-dot { border-color: var(--border-strong); background: var(--bg-surface); color: var(--text-muted); }
+.step-node.is-locked .step-dot { border-color: var(--border); background: var(--bg-subtle); color: #94A3B8; }
+.step-node.is-locked .step-title { color: #94A3B8; }
+
+/* 已完成：对勾 + 绿色连线 */
+.step-node.is-done .step-dot { border-color: var(--success); background: var(--success); color: #fff; }
+.step-node.is-done .step-line { background: var(--success); }
+.step-node.is-done .step-num { opacity: 0; transform: scale(.5); }
+.step-node.is-done .step-check { opacity: 1; transform: none; }
+.step-node.is-done .step-title { color: var(--text-secondary); }
+
+/* 当前步骤：主色高亮（优先级高于已完成态） */
+.step-node.is-active .step-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.step-node.is-active .step-num { opacity: 1; transform: none; }
+.step-node.is-active .step-check { opacity: 0; transform: scale(.5); }
+.step-node.is-active .step-title { color: var(--accent); font-weight: 600; }
+
+.step-node:not(.is-locked) .step-item:hover .step-title { color: var(--text); }
+.step-node:not(.is-locked) .step-item:hover .step-dot { border-color: var(--accent); }
+.step-node.is-active .step-item:hover .step-title { color: var(--accent); }
+
+/* 窄屏：简化为「第 X 步・步骤名称」文字进度 */
+.stepbar-compact { display: none; }
+.compact-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.compact-label { font-size: var(--text-sm); font-weight: 500; color: var(--text); }
+.compact-count { font-size: var(--text-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.stepbar-compact .progress { margin-top: 8px; }
+
+@media (max-width: 820px) {
+  .stepbar { padding: 10px 16px 12px; }
+  .stepper { display: none; }
+  .stepbar-compact { display: block; }
+}
+
+/* ================= 过渡动效：250ms ease-out，无弹跳 ================= */
+.view-enter { animation: view-in var(--motion) var(--ease) both; }
+.view-leave { animation: view-out var(--motion) var(--ease) both; }
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes view-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+/* ================= 骨架屏（分析类步骤加载态） ================= */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: #E8EDF4;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: skeleton-shimmer 1.2s var(--ease) infinite;
+}
+@keyframes skeleton-shimmer { to { transform: translateX(100%); } }
+
+.skeleton-page { display: flex; flex-direction: column; gap: 18px; }
+.skeleton-head { display: flex; flex-direction: column; gap: 10px; }
+.skeleton-title { width: 220px; height: 24px; border-radius: var(--radius); }
+.skeleton-desc { width: 380px; max-width: 100%; height: 14px; }
+.skeleton-line { height: 12px; }
+.skeleton-line.w-40 { width: 40%; }
+.skeleton-line.w-60 { width: 60%; }
+.skeleton-line.w-80 { width: 80%; }
+.skeleton-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.skeleton-note { font-size: var(--text-xs); color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+.skeleton-note .spinner { width: 14px; height: 14px; border-width: 2px; }
+
+/* ================= 表单必填校验 ================= */
+.input.is-invalid, .select.is-invalid, .textarea.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-ring);
+}
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  color: var(--danger);
+}
+.field-error[hidden] { display: none; }
+.shake { animation: field-shake .34s var(--ease); }
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+
+.form-ready { font-size: var(--text-xs); color: var(--text-muted); }
+.form-ready.is-ok { color: var(--success-text); }
+
+/* ================= 高级选项折叠面板 ================= */
+.advanced {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+.advanced-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+}
+.advanced-summary::-webkit-details-marker { display: none; }
+.advanced-summary::marker { content: ""; }
+.advanced-title { font-size: var(--text-sm); font-weight: 600; color: var(--text); flex: none; }
+.advanced-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.advanced-count { flex: none; font-size: var(--text-xs); color: var(--text-muted); }
+.advanced-chevron {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--text-muted);
+  transition: transform var(--motion) var(--ease);
+}
+.advanced[open] .advanced-chevron { transform: rotate(180deg); }
+.advanced-body { padding: 18px; border-top: 1px solid var(--border); }
+
+.required-block { display: flex; flex-direction: column; gap: 20px; }
+
+@media (max-width: 640px) {
+  .advanced-meta { display: none; }
+}
+
+/* ================= 无障碍：尊重系统「减少动态效果」 ================= */
+@media (prefers-reduced-motion: reduce) {
+  .view-enter, .view-leave, .shake { animation: none !important; }
+  .skeleton::after { animation: none !important; }
+  .step-dot, .step-line, .step-title, .step-num, .step-check, .advanced-chevron { transition: none !important; }
+}

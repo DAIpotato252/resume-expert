@@ -1,0 +1,15 @@
+# 系统生成文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+
+# 依赖（当前项目零依赖，后续若引入构建工具时生效）
+node_modules/
+dist/
+
+# 本地临时文件
+*.log
